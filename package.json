@@ -1,6 +1,6 @@
 {
   "name": "publican.theme.basic",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Basic theme for the Publican static site generator.",
   "type": "module",
   "main": "publican.config.js",
@@ -36,9 +36,9 @@
     "url": "https://github.com/sponsors/craigbuckler"
   },
   "devDependencies": {
-    "livelocalhost": "1.2.5"
+    "livelocalhost": "1.2.7"
   },
   "dependencies": {
-    "publican": "0.12.1"
+    "publican": "0.12.2"
   }
 }
