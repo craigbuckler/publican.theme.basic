@@ -1,20 +1,51 @@
 // theme switcher
-const switcher = document.querySelector('form.themeswitcher');
+const
+  key = 'theme',
+  switcher = Array.from( document.getElementsByName('themeswitcher') );
 
-if (switcher) {
+if (switcher.length) {
 
-  const
-    theme = localStorage.getItem('theme') || '',
-    radio = switcher.querySelector(`input[value="!{ theme }"]`);
+  themeChange( localStorage.getItem(key) );
 
-  if (radio) radio.checked = true;
+  const form = switcher[0].form;
 
-  switcher.addEventListener('change', e => {
+  // enter/space key event
+  form.addEventListener('keydown', e => {
 
-    const theme = e.target.value;
-    localStorage.setItem('theme', theme);
-    document.documentElement.dataset.theme = theme;
+    if (e.keyCode === 13 || e.keyCode === 32) {
+
+      e.preventDefault();
+      const active = (switcher.findIndex(s => s.checked) + 1) % switcher.length;
+      themeChange( switcher[ active ].value );
+
+    }
 
   });
+
+  // change event
+  form.addEventListener('change', e => themeChange( e.target.value ));
+
+}
+
+// storage event
+window.addEventListener('storage', e => {
+
+  if (e.key === key && e.newValue !== e.oldValue) {
+    themeChange( e.newValue );
+  }
+
+});
+
+
+// change theme
+function themeChange(theme) {
+
+  theme = theme || '';
+
+  const active = switcher.find(s => s.value === theme);
+  if (active) active.checked = true;
+
+  document.documentElement.dataset[ key ] = theme;
+  localStorage.setItem(key, theme);
 
 }

@@ -1,6 +1,6 @@
 {
   "name": "publican.theme.basic",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Basic theme for the Publican static site generator.",
   "type": "module",
   "main": "publican.config.js",
@@ -39,6 +39,6 @@
     "livelocalhost": "1.2.7"
   },
   "dependencies": {
-    "publican": "0.12.3"
+    "publican": "0.12.4"
   }
 }
